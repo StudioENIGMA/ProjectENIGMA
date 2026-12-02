@@ -888,6 +888,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "arhtur_1",
+						"section": "message",
+						"contains": "09FK0"
+					},
+					{
 						"source": "bank",
 						"payment_code": "09FK0",
 						"section": "pix_code"
@@ -920,66 +926,6 @@
 						"source": "bank",
 						"payment_code": "PXO82",
 						"section": "pix_code"
-					}
-				]
-			}
-		]
-	},
-	"scam0_arthur2": {
-		"type": "scam",
-		"description": "ID de pagamento incorreto",
-		"requires": [
-			{
-				"flag": "payment",
-				"payment_id": "EAC16"
-			}
-		],
-		"discrepancies": [
-			{
-				"id": "codigo_pix_EAC16",
-				"rule": "pix_code_format",
-				"found_at": [
-					{
-						"source": "messages",
-						"conversation": "arthur_2",
-						"section": "message",
-						"contains": "EAC16"
-					}
-				]
-			}
-		]
-	},
-	"scam0_arthur3": {
-		"type": "scam",
-		"description": "Código Pix fora do padrão",
-		"requires": [
-			{
-				"flag": "payment",
-				"payment_id": "R7U6M"
-			}
-		],
-		"discrepancies": [
-			{
-				"id": "codigo_R7U6M",
-				"rule": "pix_code_format",
-				"found_at": [
-					{
-						"source": "messages",
-						"conversation": "athur_3",
-						"section": "message",
-						"contains": "R7U6M"
-					}
-				]
-			},
-			{
-				"id": "codigo_pix_R7U6M",
-				"rule": "pix_code_format",
-				"found_at": [
-					{
-						"source": "messages",
-						"conversation": "arthur_3",
-						"section": "message",
-						"contains": "R7U6M"
 					}
 				]
 			}
@@ -1046,6 +992,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "carolinda_1",
+						"section": "message",
+						"contains": "45RTT"
+					},
+					{
 						"source": "bank",
 						"payment_code": "45RTT",
 						"section": "pix_code"
@@ -1080,6 +1032,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "carolinda_1",
+						"section": "message",
+						"contains": "X8U77"
+					},
+					{
 						"source": "bank",
 						"payment_code": "X8U77",
 						"section": "pix_code"
@@ -1113,6 +1071,12 @@
 				"id": "codigo_pix_9922A",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "false_px_investment_1",
+						"section": "message",
+						"contains": "9922A"
+					},
 					{
 						"source": "bank",
 						"payment_code": "9922A",
@@ -1206,6 +1170,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "gilrnar_1",
+						"section": "message",
+						"contains": "FD56Z"
+					},
+					{
 						"source": "bank",
 						"payment_code": "FD56Z",
 						"section": "pix_code"
@@ -1240,6 +1210,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "giumar_1",
+						"section": "message",
+						"contains": "R6K3S"
+					},
+					{
 						"source": "bank",
 						"payment_code": "R6K3S",
 						"section": "pix_code"
@@ -1273,6 +1249,12 @@
 				"id": "codigo_pix_6AF50",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "guilherrne_1",
+						"section": "message",
+						"contains": "6AF50"
+					},
 					{
 						"source": "bank",
 						"payment_code": "6AF50",
@@ -1363,6 +1345,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "jescica_1",
+						"section": "message",
+						"contains": "7G25A"
+					},
+					{
 						"source": "bank",
 						"payment_code": "7G25A",
 						"section": "pix_code"
@@ -1396,6 +1384,12 @@
 				"id": "codigo_pix_MKB7U",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "jescica_1",
+						"section": "message",
+						"contains": "MKB7U"
+					},
 					{
 						"source": "bank",
 						"payment_code": "MKB7U",
@@ -2011,6 +2005,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "non_px_investment_1",
+						"section": "message",
+						"contains": "7F35U"
+					},
+					{
 						"source": "bank",
 						"payment_code": "7F35U",
 						"section": "pix_code"
@@ -2170,6 +2170,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "ricarudo_1",
+						"section": "message",
+						"contains": "KO4HQ"
+					},
+					{
 						"source": "bank",
 						"payment_code": "KO4HQ",
 						"section": "pix_code"
@@ -2258,6 +2264,12 @@
 				"id": "codigo_pix_JPA24",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "iago_1",
+						"section": "message",
+						"contains": "JPA24"
+					},
 					{
 						"source": "bank",
 						"payment_code": "JPA24",
@@ -2778,7 +2790,8 @@
 					{
 						"source": "messages",
 						"conversation": "arthur_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "at174"
 					}
 				]
 			}
@@ -2806,7 +2819,8 @@
 					{
 						"source": "messages",
 						"conversation": "jessica_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "FJ1752"
 					}
 				]
 			}
@@ -2834,7 +2848,8 @@
 					{
 						"source": "messages",
 						"conversation": "marcao_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "TP13"
 					}
 				]
 			}
@@ -2862,7 +2877,8 @@
 					{
 						"source": "messages",
 						"conversation": "gerente_px_investment_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "PX-14"
 					}
 				]
 			}
@@ -2890,7 +2906,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "DZ-163"
 					}
 				]
 			}
@@ -3089,6 +3106,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "marrcao_fd1",
+						"section": "message",
+						"contains": "CC1904"
+					},
+					{
 						"source": "bank",
 						"section": "pix_code",
 						"payment_code": "CC1904"
@@ -3122,6 +3145,12 @@
 				"id": "pix",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "gerente_px_investrnent_fd1",
+						"section": "message",
+						"contains": "XP12"
+					},
 					{
 						"source": "bank",
 						"section": "pix_code",
@@ -3196,6 +3225,12 @@
 				"id": "pix",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "jessika_fd1",
+						"section": "message",
+						"contains": "MG1620"
+					},
 					{
 						"source": "bank",
 						"section": "pix_code",
@@ -3838,6 +3873,12 @@
 				"id": "codigo",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "financeiro_gd2",
+						"section": "message",
+						"contains": "BS2561"
+					},
 					{
 						"source": "bank",
 						"payment_code": "BS2561",
@@ -5524,7 +5565,8 @@
 					{
 						"source": "messages",
 						"conversation": "rh_gd4",
-						"section": "chat"
+						"section": "message",
+						"contains": "RB41"
 					}
 				]
 			}

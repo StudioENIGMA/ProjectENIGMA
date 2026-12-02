@@ -117,6 +117,19 @@ func _on_event_initiated(event_id: String) -> void:
 func is_event_pending(event_id: String) -> bool:
 	return events_to_check.has(event_id)
 
+## Whether an event is a task done only by picking an answer in its chat, like checking a password
+## against the policy of the day. Once its chat is over a wrong answer leaves nothing else to do
+func is_answer_only_task(event_id: String) -> bool:
+	var event: Dictionary = events_dict.get(event_id, {})
+	var requirements: Array = event.get("requires", [])
+	return event.get("type", "") != "scam" and not requirements.is_empty() and requirements.all(
+		func(requirement: Dictionary) -> bool: return requirement.get("flag", "") == "option"
+	)
+
+## Takes a task the player can no longer do out of the pending ones, with no points either way
+func drop_event(event_id: String) -> void:
+	events_to_check.erase(event_id)
+
 ## Runs an installer attached to an email: the phone is hacked at once, even on a fall the
 ## difficulty forgives, and the scam that sent it is fallen for on the next tick
 func on_installer_opened(email_id: String) -> void:

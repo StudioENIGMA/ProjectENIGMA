@@ -359,6 +359,9 @@ func on_clock_tick(current_minutes: int) -> void:
 				return
 		return
 
+	# A task answered wrong in its chat is over: no other answer comes, so it is no longer pending
+	if _is_answer_missed():
+		events_director.drop_event(active_event_id)
 	_release_lock()
 	if debug_isolated:
 		for queue in [main_queue, random_queue]:
@@ -381,8 +384,9 @@ func on_clock_tick(current_minutes: int) -> void:
 ##
 ## A main chat gives it away once its next message waits on something done outside the chat (a
 ## purchase, a payment...). A random task holds it until done: its waiting message comes, or its
-## event is completed or blocked. There is no time limit: waiting on the player (an answer, an
-## email to be read or deleted, a task) holds every other chat for as long as it takes.
+## event is completed or blocked, or its chat is over with the wrong answer picked. There is no
+## time limit: waiting on the player (an answer, an email to be read or deleted, a task) holds
+## every other chat for as long as it takes.
 func _should_release_lock(current_minutes: int) -> bool:
 	# An email scam the player blocked, waiting to be deleted
 	if active_awaiting_delete:
@@ -390,7 +394,7 @@ func _should_release_lock(current_minutes: int) -> bool:
 
 	# A random task that said everything, waiting for the player to do it
 	if active_chat_done:
-		return not events_director.is_event_pending(active_event_id)
+		return not events_director.is_event_pending(active_event_id) or _is_answer_missed()
 
 	for queue in [main_queue, random_queue]:
 		for story_entry in queue:
@@ -404,6 +408,12 @@ func _should_release_lock(current_minutes: int) -> bool:
 
 	# Nothing queued: the NPC is typing, or it waits for an answer or for the email to be read
 	return false
+
+## Whether the chat in progress is a task done only by an answer in it, over with the answer still
+## missing: the wrong one was picked. The events tick runs first, so a right answer is already done
+func _is_answer_missed() -> bool:
+	return active_chat_done and events_director.is_event_pending(active_event_id) \
+		and events_director.is_answer_only_task(active_event_id)
 
 ## Delivers the first due entry of the queue whose requirements are met, returning whether it did
 ##

@@ -265,13 +265,6 @@
 		"value": 450.0,
 		"reason": "Evento da empresa"
 	},
-	"EAC16": {
-		"name": "Maquinário Forte Ltda",
-		"cpf": "27.604.118/0001-63",
-		"email": "financeiro@maquinarioforte.com.br",
-		"value": 8900.0,
-		"reason": "Compra de material"
-	},
 	"SD3A4": {
 		"name": "Jilmar",
 		"cpf": "563.765.525-03",
@@ -992,14 +985,6 @@
 		"email": "kx.servicos@tempo-mail.com",
 		"value": 560.0,
 		"reason": "Serviço de fornecedor"
-	},
-	"R7U6M": {
-		"name": "Forte Equipamentos Ltda",
-		"cpf": "11.949.730/0001-59",
-		"email": "financeiro@forteequipamentos.com.br",
-		"value": 3450.0,
-		"reason": "Serviço de fornecedor",
-		"bank": "Banco Aurora"
 	},
 	"EN382": {
 		"name": "ENIGMAZ",
