@@ -602,7 +602,7 @@ func _build_contact_status() -> void:
 	row.add_child(_contact_status)
 
 ## Shows whether the contact of the open chat is online: it is while it has something to be done
-## today, and goes offline once that is done or lost. A chat of the history shows nothing
+## today, and goes offline once that is done. A chat of the history shows nothing
 func _refresh_contact_status() -> void:
 	var conversation_id := str(messages_app_chat.conversation_id)
 	_contact_status.visible = not conversation_id.is_empty() and not messages_app_chat.is_archived()
@@ -615,18 +615,6 @@ func _refresh_contact_status() -> void:
 ## Keeps the online status of the open chat in step with the story
 func on_online_chats_changed(owners: Array) -> void:
 	_online_owners = owners
-	_refresh_contact_status()
-
-## Ends what is left of a random task or scam whose contact went offline before the player did it:
-## its answers go away, and it stays tagged as lost for the history
-func on_chat_lost(channel_name: String, chat_id: String) -> void:
-	if channel_name == "messages":
-		messages_app_home.on_delete_answers(chat_id)
-		messages_app_chat.on_conversation_lost(chat_id)
-		messages_app_home.mark_outcome(chat_id, "lost")
-	else:
-		email_app_home.on_thread_lost(chat_id)
-		email_app_viewer.on_thread_lost(chat_id)
 	_refresh_contact_status()
 
 ## Fills the top bar title with the opened conversation contact

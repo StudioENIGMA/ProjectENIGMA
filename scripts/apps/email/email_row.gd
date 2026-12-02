@@ -5,9 +5,6 @@ signal subscreen_open_requested(subscreen_name: GameData.App, email_data: Array)
 #endregion SIGNALS
 
 const CRIMSON := Color(0.92156863, 0.039215688, 0.27058825)
-## Orange (#FFA500) of a contact lost before its task or scam was done
-const ORANGE := Color(1.0, 0.64705884, 0.0)
-const DARK_ORANGE := Color(0.6, 0.36078432, 0.0)
 const FONT_BOLD := preload("res://assets/fonts/IBMPlexSans-Bold.ttf")
 
 #region CHILDREN NODES REFERENCES
@@ -29,8 +26,6 @@ const FONT_BOLD := preload("res://assets/fonts/IBMPlexSans-Bold.ttf")
 var email_data: Array
 ## Tag of a blocked scam, made the first time the thread is blocked
 var _blocked_tag: PanelContainer
-## Tag of a lost contact, made the first time the thread is lost
-var _lost_tag: PanelContainer
 
 func _ready() -> void:
 	open_email_button.pressed.connect(_on_open_email_button_pressed)
@@ -55,7 +50,6 @@ func setup(p_email_data, is_to_read: bool) -> void:
 	# The clip shows up when any message of the thread carries an attachment
 	annex_icon.visible = email_data.any(_has_attachment)
 	_set_blocked_tag(bool(email_data[0].get("blocked", false)))
-	_set_lost_tag(bool(email_data[0].get("lost", false)))
 
 	to_read_bubble.visible = is_to_read
 	email_subject_label.label_settings = unread_subject_settings if is_to_read else read_subject_settings
@@ -77,15 +71,6 @@ func _set_blocked_tag(is_blocked: bool) -> void:
 		_blocked_tag = _new_blocked_tag()
 		email_subject_label.get_parent().add_child(_blocked_tag)
 	_blocked_tag.visible = is_blocked
-
-## Shows the "Contato perdido" tag next to the subject of a thread lost before it was done
-func _set_lost_tag(is_lost: bool) -> void:
-	if _lost_tag == null:
-		if not is_lost:
-			return
-		_lost_tag = _new_tag("Contato perdido", DARK_ORANGE, Color(ORANGE, 0.25))
-		email_subject_label.get_parent().add_child(_lost_tag)
-	_lost_tag.visible = is_lost
 
 func _new_blocked_tag() -> PanelContainer:
 	return _new_tag("Golpe bloqueado", CRIMSON, Color(CRIMSON, 0.12))
