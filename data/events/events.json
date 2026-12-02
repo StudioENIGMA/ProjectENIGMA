@@ -4856,7 +4856,7 @@
 	},
 	"d3g14_rh": {
 		"type": "scam",
-		"description": "Pix sem motivo pedido pelo RH",
+		"description": "Pix sem motivo pedido pela Carolina",
 		"requires": [
 			{
 				"flag": "payment",

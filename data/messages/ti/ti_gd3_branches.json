@@ -1,6 +1,6 @@
 {
 	"conversation_id": "ti_gd3",
-	"contact_name": "TI",
+	"contact_name": "Carolina",
 	"branches": {
 		"d3g05_ti": [
 			{
@@ -61,7 +61,7 @@
 			},
 			{
 				"id": "d3g05_ti_4",
-				"text": "a carolina disse q parecia o chefe cantando parabens",
+				"text": "o arthur disse q parecia o chefe cantando parabens",
 				"choices": [
 					{
 						"id": "d3g05_ti_5_0",
@@ -137,7 +137,7 @@
 				"choices": [
 					{
 						"id": "d3g13_ti_3_0",
-						"player_text": "Ela olha tudo, Lorenz",
+						"player_text": "Ela olha tudo, Carolina",
 						"npc_reply": {
 							"goto_branch": "d3g13_ti_fim",
 							"delay_ticks": 3

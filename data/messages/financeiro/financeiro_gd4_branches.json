@@ -1,6 +1,6 @@
 {
 	"conversation_id": "financeiro_gd4",
-	"contact_name": "Financeiro",
+	"contact_name": "Marcia",
 	"branches": {
 		"d4g03_financeiro": [
 			{
@@ -53,7 +53,7 @@
 					},
 					{
 						"id": "d4g03_financeiro_5_1",
-						"player_text": "Deixa comigo, Simone",
+						"player_text": "Deixa comigo, Marcia",
 						"npc_reply": {
 							"goto_branch": "d4g03_financeiro_fim",
 							"delay_ticks": 3
@@ -113,7 +113,7 @@
 		"d4g12_financeiro": [
 			{
 				"id": "d4g12_financeiro_0",
-				"text": "Simone aqui. Uma pergunta rápida."
+				"text": "Marcia aqui. Uma pergunta rápida."
 			},
 			{
 				"id": "d4g12_financeiro_1",
@@ -201,7 +201,7 @@
 					},
 					{
 						"id": "d4g12_financeiro_8_1",
-						"player_text": "Beleza, Simone",
+						"player_text": "Beleza, Marcia",
 						"npc_reply": {
 							"goto_branch": "d4g12_financeiro_fim",
 							"delay_ticks": 3
@@ -293,7 +293,7 @@
 				"choices": [
 					{
 						"id": "d4g14_financeiro_1_0",
-						"player_text": "Bom dia, Simone! A compra é por qual motivo?",
+						"player_text": "Bom dia, Marcia! A compra é por qual motivo?",
 						"npc_reply": {
 							"goto_branch": "d4g14_financeiro_cobrou",
 							"delay_ticks": 3

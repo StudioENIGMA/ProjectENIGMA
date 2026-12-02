@@ -1,6 +1,6 @@
 {
 	"conversation_id": "financeiro_gd5",
-	"contact_name": "Financeiro",
+	"contact_name": "Gilmar",
 	"branches": {
 		"d5g03_financeiro": [
 			{
@@ -17,7 +17,7 @@
 			},
 			{
 				"id": "d5g03_financeiro_end",
-				"text": "Pagamento recebido, obrigada!",
+				"text": "Pagamento recebido, obrigado!",
 				"requires": [
 					{
 						"flag": "payment",
@@ -105,7 +105,7 @@
 		"d5g10_financeiro_financeiro": [
 			{
 				"id": "d5g10_financeiro_4",
-				"text": "Eu sou o Financeiro. Checou.",
+				"text": "Já falei com o Financeiro. Checou.",
 				"choices": [
 					{
 						"id": "d5g10_financeiro_5_0",
@@ -137,7 +137,7 @@
 			},
 			{
 				"id": "d5g10_financeiro_end",
-				"text": "Pagamento recebido, obrigada!",
+				"text": "Pagamento recebido, obrigado!",
 				"requires": [
 					{
 						"flag": "payment",

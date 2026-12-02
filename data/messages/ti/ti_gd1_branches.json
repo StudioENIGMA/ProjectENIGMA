@@ -1,11 +1,11 @@
 {
 	"conversation_id": "ti_gd1",
-	"contact_name": "TI",
+	"contact_name": "Arthur",
 	"branches": {
 		"d1g07_ti": [
 			{
 				"id": "d1g07_ti_0",
-				"text": "opa estagio, eh o Lorenz"
+				"text": "opa estagio, eh o Arthur"
 			},
 			{
 				"id": "d1g07_ti_1",
