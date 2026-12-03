@@ -140,6 +140,9 @@ var update_os_screen = preload(
 var notes_app = preload(
 	"res://scenes/apps/notes/notes_app.tscn"
 ).instantiate()
+var notes_section = preload(
+	"res://scenes/apps/notes/notes_section.tscn"
+).instantiate()
 var order_document = preload(
 	"res://scenes/apps/email/order_document.tscn"
 ).instantiate()
@@ -419,12 +422,19 @@ func _ready() -> void:
 	
 	# Notes
 	notes_app.visible = false
+	notes_app.subscreen_open_requested.connect(_on_app_opened)
 	app_specific_screen.add_child(notes_app)
+	notes_section.visible = false
+	app_specific_screen.add_child(notes_section)
 
 ## Handles the app opened event from the desktop UI
 func _on_app_opened(app:GameData.App, optional_data = null) -> void:
 	if app == GameData.App.PAUSEMENU:
 		pause_game()
+		return
+
+	# A double tap asks again for the screen it just opened, which would cover itself and hide
+	if not open_apps.is_empty() and open_apps.back()["SubScreen"] == app:
 		return
 
 	# The screen being inspected is about to be covered
@@ -446,9 +456,7 @@ func _on_app_opened(app:GameData.App, optional_data = null) -> void:
 	# Add app to open apps list
 	open_apps.append({"MainApp": main_app, "SubScreen": app})
 	main_app_opened.emit(main_app)
-	# The story may wait for the player to look at a screen, see GameData.seen_info
-	var screen_name: String = GameData.apps_name_reverse.get(app, GameData.App.find_key(app))
-	GameData.mark_seen("screen:%s" % screen_name)
+	_mark_screen_seen(app)
 
 	# Get specific app that should be opened
 	var specific_app = _get_app_by_enum(app)
@@ -550,6 +558,8 @@ func _on_back_button_pressed() -> void:
 		var previous_app_enum:GameData.App = previous_app_dict["SubScreen"]
 		previous_app = _get_app_by_enum(previous_app_enum)
 		previous_app.visible = true
+		# Going back to a screen counts as looking at it again, for a task waiting on that look
+		_mark_screen_seen(previous_app_enum)
 
 	# Put the current app away. If it was the last one, the whole window shrinks back into its icon,
 	# otherwise it slides out to the right and lets the screen it had covered back in
@@ -563,6 +573,11 @@ func _on_back_button_pressed() -> void:
 	# Hack minigames hide notification UI while active. Restore it when minigame closes.
 	if was_hack_minigame:
 		notification_ui.visible = true
+
+## The story may wait for the player to look at a screen, see GameData.seen_info
+func _mark_screen_seen(app: GameData.App) -> void:
+	var screen_name: String = GameData.apps_name_reverse.get(app, GameData.App.find_key(app))
+	GameData.mark_seen("screen:%s" % screen_name)
 
 ## Handles the close app button press event
 func _on_close_app_button_pressed() -> void:
@@ -1007,7 +1022,8 @@ func _get_app_by_enum(app_enum:GameData.App) -> Control:
 		GameData.App.LINECONNECT: line_connect,
 		GameData.App.MAZE: maze,
 		# Notes
-		GameData.App.NOTES: notes_app
+		GameData.App.NOTES: notes_app,
+		GameData.App.NOTESSECTION: notes_section,
 	}
 	return app_map.get(app_enum, null)
 
@@ -1064,6 +1080,7 @@ func _get_main_app_enum(subscreen_enum:GameData.App) -> GameData.App:
 		GameData.App.PAUSEMENU: GameData.App.PAUSEMENU,
 		
 		GameData.App.NOTES: GameData.App.NOTES,
+		GameData.App.NOTESSECTION: GameData.App.NOTES,
 	}
 	return main_app_map.get(subscreen_enum, null)
 
