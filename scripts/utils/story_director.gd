@@ -63,8 +63,10 @@ var active_chat_done: bool = false
 var active_awaiting_delete: bool = false
 ## Lane each chat was last delivered in, so its next messages stay in it
 var lane_by_owner: Dictionary = {}
-## owner -> event its chat brought today, which keeps its contact online until done
-var event_by_owner: Dictionary = {}
+## owner -> events its chat brought today, which keep its contact online until done
+var events_by_owner: Dictionary = {}
+## Chats that said everything since the last tick, see _drop_missed_answers()
+var _finished_owners: Array = []
 ## Owners online at the last tick, see _publish_online_chats()
 var _online_owners: Array = []
 ## DEBUG: no chat starts by itself, only the ones fired from the debug task launcher go on
@@ -264,6 +266,8 @@ func _on_thread_finished(thread_id: String) -> void:
 ## The chat said everything: it stops holding the others, unless it is a random task still to be
 ## done (a purchase, a payment...), see _should_release_lock()
 func _on_chat_done(owner: String) -> void:
+	if not _finished_owners.has(owner):
+		_finished_owners.append(owner)
 	if active_owner != owner:
 		return
 	active_chat_done = true
@@ -303,8 +307,8 @@ func _publish_online_chats() -> void:
 	var owners: Array = []
 	if active_owner != "":
 		owners.append(active_owner)
-	for owner in event_by_owner:
-		if not owners.has(owner) and events_director.is_event_pending(event_by_owner[owner]):
+	for owner in events_by_owner:
+		if not owners.has(owner) and events_by_owner[owner].any(events_director.is_event_pending):
 			owners.append(owner)
 	owners.sort()
 	if owners != _online_owners:
@@ -349,6 +353,7 @@ func _enqueue_story_entry(channel_name: String, schedule_entry: Dictionary, lane
 func on_clock_tick(current_minutes: int) -> void:
 	events_director._on_clock_tick()
 	emails_director._on_clock_tick()
+	_drop_missed_answers()
 	_publish_online_chats()
 	# Whatever chat is in progress, as the answers belong to a message already delivered
 	messages_director.present_held_choices(_are_requirements_met)
@@ -359,9 +364,6 @@ func on_clock_tick(current_minutes: int) -> void:
 				return
 		return
 
-	# A task answered wrong in its chat is over: no other answer comes, so it is no longer pending
-	if _is_answer_missed():
-		events_director.drop_event(active_event_id)
 	_release_lock()
 	if debug_isolated:
 		for queue in [main_queue, random_queue]:
@@ -394,7 +396,7 @@ func _should_release_lock(current_minutes: int) -> bool:
 
 	# A random task that said everything, waiting for the player to do it
 	if active_chat_done:
-		return not events_director.is_event_pending(active_event_id) or _is_answer_missed()
+		return not events_director.is_event_pending(active_event_id)
 
 	for queue in [main_queue, random_queue]:
 		for story_entry in queue:
@@ -409,11 +411,17 @@ func _should_release_lock(current_minutes: int) -> bool:
 	# Nothing queued: the NPC is typing, or it waits for an answer or for the email to be read
 	return false
 
-## Whether the chat in progress is a task done only by an answer in it, over with the answer still
-## missing: the wrong one was picked. The events tick runs first, so a right answer is already done
-func _is_answer_missed() -> bool:
-	return active_chat_done and events_director.is_event_pending(active_event_id) \
-		and events_director.is_answer_only_task(active_event_id)
+## A task done only by an answer in its chat, over with the answer still missing (the wrong one was
+## picked), is no longer pending: no other answer comes. Its contact goes offline and, for a random
+## task, the chat stops holding the others. The events tick runs first, so a right answer is
+## already done
+func _drop_missed_answers() -> void:
+	for owner in _finished_owners:
+		for event_id in events_by_owner.get(owner, []):
+			if events_director.is_event_pending(event_id) \
+					and events_director.is_answer_only_task(event_id):
+				events_director.drop_event(event_id)
+	_finished_owners.clear()
 
 ## Delivers the first due entry of the queue whose requirements are met, returning whether it did
 ##
@@ -464,8 +472,11 @@ func _deliver(story_entry: Dictionary, current_minutes: int) -> void:
 	# The event a random task waits on comes with its first message
 	if not is_same_chat:
 		active_event_id = event_id if story_entry["lane"] == Lane.RANDOM else ""
-	if event_id != "" and not event_by_owner.has(active_owner):
-		event_by_owner[active_owner] = event_id
+	if event_id != "":
+		var owner_events: Array = events_by_owner.get(active_owner, [])
+		if not owner_events.has(event_id):
+			owner_events.append(event_id)
+		events_by_owner[active_owner] = owner_events
 
 	var controller: Node = channel_director_by_name[story_entry["channel"]]
 	events_director._on_event_initiated(event_id)
@@ -487,7 +498,8 @@ func _clear_story_queue() -> void:
 	story_enqueue_seq = 0
 	_release_lock()
 	lane_by_owner.clear()
-	event_by_owner.clear()
+	events_by_owner.clear()
+	_finished_owners.clear()
 	_online_owners = []
 	online_chats_changed.emit(_online_owners)
 
