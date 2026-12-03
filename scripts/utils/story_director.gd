@@ -2,9 +2,6 @@ extends Node2D
 
 signal news_ready(day_news_data: Dictionary)
 signal update_news
-## Emitted when a random task or scam is lost, its contact gone offline before it was done:
-## channel_name "messages" or "emails", chat_id its conversation or thread
-signal chat_lost(channel_name: String, chat_id: String)
 ## Emitted when the contacts online change, with the owners online now ("messages:<id>")
 signal online_chats_changed(owners: Array)
 
@@ -41,13 +38,6 @@ enum Lane { MAIN, RANDOM }
 @export var introduction_dir_path: String = "res://data/introduction"
 #endregion CHILDREN NODES REFERENCES
 
-## Game minutes a chat in progress keeps holding the others while it waits for the player (an
-## answer, an email to be read) with nothing else queued. 0 holds them for as long as it takes
-@export var lock_timeout_minutes: int = 60
-## Game minutes before its timeout a random task or scam warns that it is about to be lost, see
-## _warn_before_losing()
-@export var lock_warning_minutes: int = 20
-
 #region QUEUE STATE
 # One queue per lane for all apps that deliver story content over time
 # {"channel":String, "owner":String, "lane":Lane, "continues":bool, "due_at":int, "seq":int,
@@ -71,14 +61,12 @@ var active_chat_done: bool = false
 ## Whether the chat in progress is an email scam the player blocked, holding the others until the
 ## player deletes it
 var active_awaiting_delete: bool = false
-## Last minute the chat in progress was delivered or got its next message queued
-var lock_last_activity: int = 0
 ## Lane each chat was last delivered in, so its next messages stay in it
 var lane_by_owner: Dictionary = {}
-## owner -> event its chat brought today, which keeps its contact online until done or lost
-var event_by_owner: Dictionary = {}
-## owner -> the last activity its contact was warned at, so it warns once per wait
-var _warned_owners: Dictionary = {}
+## owner -> events its chat brought today, which keep its contact online until done
+var events_by_owner: Dictionary = {}
+## Chats that said everything since the last tick, see _drop_missed_answers()
+var _finished_owners: Array = []
 ## Owners online at the last tick, see _publish_online_chats()
 var _online_owners: Array = []
 ## DEBUG: no chat starts by itself, only the ones fired from the debug task launcher go on
@@ -280,6 +268,8 @@ func _on_thread_finished(thread_id: String) -> void:
 ## The chat said everything: it stops holding the others, unless it is a random task still to be
 ## done (a purchase, a payment...), see _should_release_lock()
 func _on_chat_done(owner: String) -> void:
+	if not _finished_owners.has(owner):
+		_finished_owners.append(owner)
 	if active_owner != owner:
 		return
 	active_chat_done = true
@@ -294,12 +284,11 @@ func _on_scam_blocked(conversation_ids: Array) -> void:
 		_end_chat(_get_owner("messages", str(conversation_id)))
 
 ## Handles delete_offered from email director: a blocked email scam in progress keeps its turn
-## until the player deletes it, or for lock_timeout_minutes at most
+## until the player deletes it
 func _on_delete_offered(thread_id: String) -> void:
 	if active_owner != _get_owner("emails", thread_id):
 		return
 	active_awaiting_delete = true
-	lock_last_activity = int(GameData.hours_minutes)
 
 ## Handles thread_closed from email director: the player deleted the thread, which goes no further
 func _on_thread_closed(thread_id: String) -> void:
@@ -314,61 +303,14 @@ func _end_chat(owner: String) -> void:
 			if queue[entry_index]["owner"] == owner:
 				queue.remove_at(entry_index)
 
-## Whether the chat in progress is a random task or scam still to be done, which its timeout loses
-func _is_losable() -> bool:
-	return active_owner != "" and lane_by_owner.get(active_owner, Lane.MAIN) == Lane.RANDOM \
-		and active_event_id != "" and not active_awaiting_delete \
-		and events_director.is_event_pending(active_event_id)
-
-## Has the contact of the random task or scam in progress ask if the player is still there, once
-## per wait, lock_warning_minutes before its timeout. It is no activity: the time left is the same
-func _warn_before_losing(current_minutes: int) -> void:
-	if lock_timeout_minutes <= 0 or not _is_losable():
-		return
-	if current_minutes - lock_last_activity < lock_timeout_minutes - lock_warning_minutes:
-		return
-	if _warned_owners.get(active_owner, -1) == lock_last_activity:
-		return
-	_warned_owners[active_owner] = lock_last_activity
-	var channel_name := active_owner.get_slice(":", 0)
-	var chat_id := active_owner.substr(channel_name.length() + 1)
-	if channel_name == "messages":
-		messages_director.send_nudge(chat_id)
-	else:
-		emails_director.send_nudge(chat_id)
-
-## Loses the random task or scam in progress when its time ran out before the player did it: its
-## contact goes offline and nothing of it goes on, see EventsDirector.lose_event()
-func _lose_timed_out_chat(current_minutes: int) -> void:
-	if lock_timeout_minutes <= 0 or not _is_losable():
-		return
-	if current_minutes - lock_last_activity < lock_timeout_minutes:
-		return
-	var owner := active_owner
-	var channel_name := owner.get_slice(":", 0)
-	var chat_id := owner.substr(channel_name.length() + 1)
-	var pieces: Array = []
-	if channel_name == "messages":
-		pieces.append({"source": "messages", "conversation": chat_id})
-		GameData.lost_conversations.append(chat_id)
-		messages_director.forget_chat(chat_id)
-	else:
-		for email in emails_director.emails_by_id.get(chat_id, []):
-			pieces.append({"source": "email", "email_id": str(email.get("email_id", ""))})
-		GameData.lost_threads.append(chat_id)
-	events_director.lose_event(active_event_id, pieces)
-	_end_chat(owner)
-	chat_lost.emit(channel_name, chat_id)
-	_publish_online_chats()
-
 ## Tells the UI which contacts are online: the chat in progress, and every chat whose event of
-## today is still to be done. Once done or lost, the contact is offline
+## today is still to be done. Once done, the contact is offline
 func _publish_online_chats() -> void:
 	var owners: Array = []
 	if active_owner != "":
 		owners.append(active_owner)
-	for owner in event_by_owner:
-		if not owners.has(owner) and events_director.is_event_pending(event_by_owner[owner]):
+	for owner in events_by_owner:
+		if not owners.has(owner) and events_by_owner[owner].any(events_director.is_event_pending):
 			owners.append(owner)
 	owners.sort()
 	if owners != _online_owners:
@@ -401,34 +343,29 @@ func _enqueue_story_entry(channel_name: String, schedule_entry: Dictionary, lane
 
 	story_enqueue_seq += 1
 	_insert_story_entry_sorted(_get_queue(lane), story_entry)
-
-	# The NPC replying keeps its chat in progress
-	if owner == active_owner:
-		lock_last_activity = int(GameData.hours_minutes)
 #endregion SIGNAL HANDLERS
 
 #region CLOCK
 ## Called by Clock every tick to process due story entries
 ##
 ## Delivers at most one entry per tick. While a chat is in progress only its own next messages
-## are delivered and every other chat, messages or emails, waits for it to end. With no chat in
-## progress the main lane goes first and the random lane after it, which gets its next random
-## event right then, so they come one after another.
+## are delivered and every other chat, messages or emails, main or random, waits for it to end,
+## however long it takes. With no chat in progress the main lane goes first and the random lane
+## after it, which gets its next random event right then, so they come one after another.
 func on_clock_tick(current_minutes: int) -> void:
 	events_director._on_clock_tick()
 	emails_director._on_clock_tick()
+	_drop_missed_answers()
 	_publish_online_chats()
 	# Whatever chat is in progress, as the answers belong to a message already delivered
 	messages_director.present_held_choices(_are_requirements_met)
 
 	if active_owner != "" and not _should_release_lock(current_minutes):
-		_warn_before_losing(current_minutes)
 		for queue in [main_queue, random_queue]:
 			if _deliver_first_ready(queue, current_minutes, active_owner):
 				return
 		return
 
-	_lose_timed_out_chat(current_minutes)
 	_release_lock()
 	if debug_isolated:
 		for queue in [main_queue, random_queue]:
@@ -451,19 +388,17 @@ func on_clock_tick(current_minutes: int) -> void:
 ##
 ## A main chat gives it away once its next message waits on something done outside the chat (a
 ## purchase, a payment...). A random task holds it until done: its waiting message comes, or its
-## event is completed or blocked. Waiting on the player (an answer, an email to be read, a task)
-## holds it for lock_timeout_minutes at most, so a scam the player refuses does not hold forever.
+## event is completed or blocked, or its chat is over with the wrong answer picked. There is no
+## time limit: waiting on the player (an answer, an email to be read or deleted, a task) holds
+## every other chat for as long as it takes.
 func _should_release_lock(current_minutes: int) -> bool:
-	var is_timed_out := lock_timeout_minutes > 0 \
-		and current_minutes - lock_last_activity >= lock_timeout_minutes
-
 	# An email scam the player blocked, waiting to be deleted
 	if active_awaiting_delete:
-		return is_timed_out
+		return false
 
 	# A random task that said everything, waiting for the player to do it
 	if active_chat_done:
-		return is_timed_out or not events_director.is_event_pending(active_event_id)
+		return not events_director.is_event_pending(active_event_id)
 
 	for queue in [main_queue, random_queue]:
 		for story_entry in queue:
@@ -473,10 +408,22 @@ func _should_release_lock(current_minutes: int) -> bool:
 			if not is_due or _requirements_met(story_entry):
 				return false
 			# Its next message waits on something done outside the chat
-			return story_entry["lane"] == Lane.MAIN or is_timed_out
+			return story_entry["lane"] == Lane.MAIN
 
 	# Nothing queued: the NPC is typing, or it waits for an answer or for the email to be read
-	return is_timed_out
+	return false
+
+## A task done only by an answer in its chat, over with the answer still missing (the wrong one was
+## picked), is no longer pending: no other answer comes. Its contact goes offline and, for a random
+## task, the chat stops holding the others. The events tick runs first, so a right answer is
+## already done
+func _drop_missed_answers() -> void:
+	for owner in _finished_owners:
+		for event_id in events_by_owner.get(owner, []):
+			if events_director.is_event_pending(event_id) \
+					and events_director.is_answer_only_task(event_id):
+				events_director.drop_event(event_id)
+	_finished_owners.clear()
 
 ## Delivers the first due entry of the queue whose requirements are met, returning whether it did
 ##
@@ -523,13 +470,15 @@ func _deliver(story_entry: Dictionary, current_minutes: int) -> void:
 	active_owner = story_entry["owner"]
 	active_chat_done = false
 	active_awaiting_delete = false
-	lock_last_activity = current_minutes
 	lane_by_owner[active_owner] = story_entry["lane"]
 	# The event a random task waits on comes with its first message
 	if not is_same_chat:
 		active_event_id = event_id if story_entry["lane"] == Lane.RANDOM else ""
-	if event_id != "" and not event_by_owner.has(active_owner):
-		event_by_owner[active_owner] = event_id
+	if event_id != "":
+		var owner_events: Array = events_by_owner.get(active_owner, [])
+		if not owner_events.has(event_id):
+			owner_events.append(event_id)
+		events_by_owner[active_owner] = owner_events
 
 	var controller: Node = channel_director_by_name[story_entry["channel"]]
 	events_director._on_event_initiated(event_id)
@@ -551,8 +500,8 @@ func _clear_story_queue() -> void:
 	story_enqueue_seq = 0
 	_release_lock()
 	lane_by_owner.clear()
-	event_by_owner.clear()
-	_warned_owners.clear()
+	events_by_owner.clear()
+	_finished_owners.clear()
 	_online_owners = []
 	online_chats_changed.emit(_online_owners)
 

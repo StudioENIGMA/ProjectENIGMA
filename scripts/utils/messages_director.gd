@@ -35,8 +35,9 @@ const BLOCK_AND_REPORT_CHOICE := {
 	"player_text": "Bloquear e Denunciar",
 	"event_id": "block_and_report",
 }
-## What a contact asks when the player takes long on its task or scam, see send_nudge()
-const NUDGES := ["ainda tá aí?", "oi? conseguiu ver?", "consegue me responder?"]
+## What the password checks ask to look at before answering: the policy of the day in the Notes.
+## Only asked until the player did it once, see GameData.password_policy_learned
+const PASSWORD_POLICY_LOOK := {"flag": "seen", "info": "screen:Notes"}
 #endregion CONSTANTS
 
 #region CHILDREN NODES REFERENCES
@@ -158,9 +159,8 @@ func deliver_scheduled_entry(schedule_entry: Dictionary, current_minutes: int) -
 	var branch := str(schedule_entry["branch"])
 	var node_index := int(schedule_entry["index"])
 
-	# A conversation reported as a scam, or lost, goes no further
-	if GameData.blocked_conversations.has(conversation_id) \
-			or GameData.lost_conversations.has(conversation_id):
+	# A conversation reported as a scam goes no further
+	if GameData.blocked_conversations.has(conversation_id):
 		conversation_finished.emit(conversation_id)
 		return
 
@@ -200,15 +200,17 @@ func deliver_scheduled_entry(schedule_entry: Dictionary, current_minutes: int) -
 	await  get_tree().create_timer(1).timeout
 	if setup_count != setup_at_delivery:
 		return
-	# Lost while its last message was being typed: nothing to answer anymore
-	if GameData.lost_conversations.has(conversation_id):
-		return
 
 	# Handle choices if any
 	var choices: Array = message_node.get("choices", [])
 	if not choices.is_empty():
 		# Asked to look at something, the player answers only once they did
 		var choices_requires: Array = message_node.get("choices_requires", [])
+		# The password policy is looked at only for the first check of the game
+		if GameData.password_policy_learned:
+			choices_requires = choices_requires.filter(
+				func(requirement: Dictionary) -> bool: return not _is_password_policy_look(requirement)
+			)
 		if not choices_requires.is_empty():
 			# Only a look from now on counts, not one made before the ask (for another task, say)
 			for requirement in choices_requires:
@@ -291,28 +293,18 @@ func present_held_choices(requirements_met: Callable) -> void:
 		if not requirements_met.call(held["requires"]):
 			continue
 		held_choices.erase(conversation_id)
+		if held["requires"].any(_is_password_policy_look):
+			GameData.password_policy_learned = true
 		answers_director.present_choices(
 			_get_contact(conversation_id),
 			held["choices"],
 			GameData.hours_minutes
 		)
 
-## The contact of a conversation asks whether the player is still there, typing first like any
-## message. Called by the StoryDirector before a random task or scam is lost
-func send_nudge(conversation_id: String) -> void:
-	var contact := _get_contact(conversation_id)
-	var text: String = NUDGES.pick_random()
-	var setup_at_delivery := setup_count
-	npc_message_created.emit(contact)
-	await get_tree().create_timer(GameData.get_human_typing_time(text)).timeout
-	if setup_count != setup_at_delivery:
-		return
-	npc_message_sent.emit(contact, text, {}, GameData.Sender.NPC, GameData.hours_minutes)
-
-## Drops what a lost conversation still had to be answered, held or offered
-func forget_chat(conversation_id: String) -> void:
-	held_choices.erase(conversation_id)
-	answers_director.forget_answers(conversation_id)
+## Whether a requirement of "choices_requires" is the look at the password policy in the Notes
+func _is_password_policy_look(requirement: Dictionary) -> bool:
+	return str(requirement.get("flag", "")) == PASSWORD_POLICY_LOOK["flag"] \
+		and str(requirement.get("info", "")) == PASSWORD_POLICY_LOOK["info"]
 
 ## Offers "Bloquear e Denunciar" in each conversation of a scam the player found a discrepancy
 ## in, in place of the answers it had (connected after the UI takes those away)

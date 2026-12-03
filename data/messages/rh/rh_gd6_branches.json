@@ -1,11 +1,11 @@
 {
 	"conversation_id": "rh_gd6",
-	"contact_name": "RH",
+	"contact_name": "Marta",
 	"branches": {
 		"d6g11_rh": [
 			{
 				"id": "d6g11_rh_0",
-				"text": "Oiê! Helena aqui (^ _ ^)"
+				"text": "Oiê! Marta aqui (^ _ ^)"
 			},
 			{
 				"id": "d6g11_rh_1",
@@ -33,7 +33,7 @@
 		"d6g11_rh_r": [
 			{
 				"id": "d6g11_rh_2",
-				"text": "(> _ <) é coisa interna do RH, depois te explico"
+				"text": "(> _ <) é coisa interna do Comercial, depois te explico"
 			},
 			{
 				"id": "d6g11_rh_3",
@@ -41,7 +41,7 @@
 				"choices": [
 					{
 						"id": "d6g11_rh_4_0",
-						"player_text": "Posso confirmar com a Marcia, então?",
+						"player_text": "Posso confirmar com o Ricardo, então?",
 						"npc_reply": {
 							"goto_branch": "d6g11_rh_marcia",
 							"delay_ticks": 3
@@ -65,7 +65,7 @@
 			},
 			{
 				"id": "d6g11_rh_5",
-				"text": "ela não tá sabendo, é surpresa",
+				"text": "ele não tá sabendo, é surpresa",
 				"choices": [
 					{
 						"id": "d6g11_rh_6_0",
@@ -77,7 +77,7 @@
 					},
 					{
 						"id": "d6g11_rh_6_1",
-						"player_text": "Surpresa pra quem, Helena?",
+						"player_text": "Surpresa pra quem, Marta?",
 						"npc_reply": {
 							"goto_branch": "d6g11_rh_fim",
 							"delay_ticks": 3

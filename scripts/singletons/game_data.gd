@@ -184,6 +184,11 @@ var passwords_updated_today: Array[App] = []
 ## First day passwords expire: on day 1 the Bank opens without a change, as the TI only shows the
 ## passwords manager that day
 var passwords_expire_from_day: int = 2
+## Whether the player already looked at the password policy in the Notes when a password check
+## asked for it. Only the first check of the game waits for that look: from then on the player
+## knows where the policy is (and changes the passwords every day from day 2), so the answers
+## of the next checks come right away, see MessagesDirector.PASSWORD_POLICY_LOOK
+var password_policy_learned: bool = false
 var updated_os_today: bool = false
 var breaches_immunity_ticks: int = 45
 
@@ -208,11 +213,6 @@ var seen_info: Array[String] = []
 ## Conversations and payment codes of the scams reported today, which can no longer go on
 var blocked_conversations: Array = []
 var blocked_payment_codes: Array = []
-## Conversations, email threads and payment codes of the random tasks and scams lost today, whose
-## contact went offline before they were done (see StoryDirector): none of them goes on
-var lost_conversations: Array = []
-var lost_threads: Array = []
-var lost_payment_codes: Array = []
 ## Conversations scams are carried out in, whose messages stand out in the Messages history
 var scam_conversations: Array = []
 
@@ -622,6 +622,7 @@ func save_game() -> void:
 		"bank_balance": bank_balance,
 		"apps_with_available_updates": apps_with_available_updates,
 		"clock_tick_interval": clock_tick_interval,
+		"password_policy_learned": password_policy_learned,
 	}
 
 	save_file.store_string(JSON.stringify(game_state))
@@ -653,6 +654,8 @@ func load_game() -> void:
 	total_reputation_points = int(game_state.get("total_reputation_points"))
 	bank_balance = float(bank_balance)
 	clock_tick_interval = float(game_state.get("clock_tick_interval"))
+	# Saves made before it existed are past day 1 only if the TI already taught the policy
+	password_policy_learned = bool(game_state.get("password_policy_learned", current_day > 1))
 
 	var game_state_passwords = game_state.get("passwords", {})
 	var saved_passwords: Dictionary = {}

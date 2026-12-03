@@ -18,7 +18,7 @@
 	{
 		"id": "pix_code_format",
 		"day": 1,
-		"apps": ["Bank"],
+		"apps": ["MessagesHome", "Bank"],
 		"title": "Código fora do padrão",
 		"description": "O código Pix não tem 2 letras seguidas de 3 números, ou o código do boleto não tem 6 números.",
 		"reference": "Notas › Padrões de pagamento"
@@ -66,7 +66,7 @@
 	{
 		"id": "ticket_bank",
 		"day": 4,
-		"apps": ["Bank"],
+		"apps": ["MessagesHome", "Bank"],
 		"title": "Banco não aceito",
 		"description": "O boleto ou o Pix é de um banco que não está na lista de bancos aceitos hoje.",
 		"reference": "Notas › Bancos aceitos hoje"
@@ -114,7 +114,7 @@
 	{
 		"id": "pix_recipient",
 		"day": 5,
-		"apps": ["Bank"],
+		"apps": ["MessagesHome", "Bank"],
 		"title": "Pix para outra pessoa",
 		"description": "O nome da conta do Pix não é o de quem pediu nem o de quem foi citado no pedido.",
 		"reference": "Compare o pedido com a tela do Banco"

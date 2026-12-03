@@ -1,6 +1,6 @@
 {
 	"conversation_id": "rh_gd5",
-	"contact_name": "RH",
+	"contact_name": "José",
 	"branches": {
 		"d5g05_rh": [
 			{
@@ -61,7 +61,7 @@
 			},
 			{
 				"id": "d5g05_rh_end",
-				"text": "Prontinho, obrigada! (^ _ ^)",
+				"text": "Prontinho, obrigado! (^ _ ^)",
 				"requires": [
 					{
 						"flag": "payment",

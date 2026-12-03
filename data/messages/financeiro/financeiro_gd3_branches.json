@@ -1,11 +1,11 @@
 {
 	"conversation_id": "financeiro_gd3",
-	"contact_name": "Financeiro",
+	"contact_name": "Carolina",
 	"branches": {
 		"d3g03_financeiro": [
 			{
 				"id": "d3g03_financeiro_0",
-				"text": "Bom dia, estagiário. É a Simone."
+				"text": "Bom dia, estagiário. É a Carolina."
 			},
 			{
 				"id": "d3g03_financeiro_1",
@@ -21,7 +21,7 @@
 					},
 					{
 						"id": "d3g03_financeiro_2_1",
-						"player_text": "Anotado, Simone!",
+						"player_text": "Anotado, Carolina!",
 						"npc_reply": {
 							"goto_branch": "d3g03_financeiro_fim",
 							"delay_ticks": 3
@@ -53,7 +53,7 @@
 				"choices": [
 					{
 						"id": "d3g12_financeiro_1_0",
-						"player_text": "Seis monitores pra quê, Simone?",
+						"player_text": "Seis monitores pra quê, Carolina?",
 						"npc_reply": {
 							"goto_branch": "d3g12_financeiro_planilha",
 							"delay_ticks": 3

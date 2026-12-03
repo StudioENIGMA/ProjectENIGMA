@@ -115,8 +115,7 @@ func _ready() -> void:
 	events_director.hack_requested.connect(event_handler.hack_handler.force_hack)
 	# An installer attached to an email hacks the phone when run
 	ui.base_app.installer_opened.connect(events_director.on_installer_opened)
-	# A random task or scam lost, its contact gone offline before it was done, and who is online
-	story_director.chat_lost.connect(ui.base_app.on_chat_lost)
+	# Who is online: the chat in progress and every contact with something to be done today
 	story_director.online_chats_changed.connect(ui.base_app.on_online_chats_changed)
 
 	# UI

@@ -888,6 +888,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "arhtur_1",
+						"section": "message",
+						"contains": "09FK0"
+					},
+					{
 						"source": "bank",
 						"payment_code": "09FK0",
 						"section": "pix_code"
@@ -920,66 +926,6 @@
 						"source": "bank",
 						"payment_code": "PXO82",
 						"section": "pix_code"
-					}
-				]
-			}
-		]
-	},
-	"scam0_arthur2": {
-		"type": "scam",
-		"description": "ID de pagamento incorreto",
-		"requires": [
-			{
-				"flag": "payment",
-				"payment_id": "EAC16"
-			}
-		],
-		"discrepancies": [
-			{
-				"id": "codigo_pix_EAC16",
-				"rule": "pix_code_format",
-				"found_at": [
-					{
-						"source": "messages",
-						"conversation": "arthur_2",
-						"section": "message",
-						"contains": "EAC16"
-					}
-				]
-			}
-		]
-	},
-	"scam0_arthur3": {
-		"type": "scam",
-		"description": "Código Pix fora do padrão",
-		"requires": [
-			{
-				"flag": "payment",
-				"payment_id": "R7U6M"
-			}
-		],
-		"discrepancies": [
-			{
-				"id": "codigo_R7U6M",
-				"rule": "pix_code_format",
-				"found_at": [
-					{
-						"source": "messages",
-						"conversation": "athur_3",
-						"section": "message",
-						"contains": "R7U6M"
-					}
-				]
-			},
-			{
-				"id": "codigo_pix_R7U6M",
-				"rule": "pix_code_format",
-				"found_at": [
-					{
-						"source": "messages",
-						"conversation": "arthur_3",
-						"section": "message",
-						"contains": "R7U6M"
 					}
 				]
 			}
@@ -1046,6 +992,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "carolinda_1",
+						"section": "message",
+						"contains": "45RTT"
+					},
+					{
 						"source": "bank",
 						"payment_code": "45RTT",
 						"section": "pix_code"
@@ -1080,6 +1032,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "carolinda_1",
+						"section": "message",
+						"contains": "X8U77"
+					},
+					{
 						"source": "bank",
 						"payment_code": "X8U77",
 						"section": "pix_code"
@@ -1113,6 +1071,12 @@
 				"id": "codigo_pix_9922A",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "false_px_investment_1",
+						"section": "message",
+						"contains": "9922A"
+					},
 					{
 						"source": "bank",
 						"payment_code": "9922A",
@@ -1206,6 +1170,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "gilrnar_1",
+						"section": "message",
+						"contains": "FD56Z"
+					},
+					{
 						"source": "bank",
 						"payment_code": "FD56Z",
 						"section": "pix_code"
@@ -1240,6 +1210,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "giumar_1",
+						"section": "message",
+						"contains": "R6K3S"
+					},
+					{
 						"source": "bank",
 						"payment_code": "R6K3S",
 						"section": "pix_code"
@@ -1273,6 +1249,12 @@
 				"id": "codigo_pix_6AF50",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "guilherrne_1",
+						"section": "message",
+						"contains": "6AF50"
+					},
 					{
 						"source": "bank",
 						"payment_code": "6AF50",
@@ -1363,6 +1345,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "jescica_1",
+						"section": "message",
+						"contains": "7G25A"
+					},
+					{
 						"source": "bank",
 						"payment_code": "7G25A",
 						"section": "pix_code"
@@ -1396,6 +1384,12 @@
 				"id": "codigo_pix_MKB7U",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "jescica_1",
+						"section": "message",
+						"contains": "MKB7U"
+					},
 					{
 						"source": "bank",
 						"payment_code": "MKB7U",
@@ -2011,6 +2005,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "non_px_investment_1",
+						"section": "message",
+						"contains": "7F35U"
+					},
+					{
 						"source": "bank",
 						"payment_code": "7F35U",
 						"section": "pix_code"
@@ -2170,6 +2170,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "ricarudo_1",
+						"section": "message",
+						"contains": "KO4HQ"
+					},
+					{
 						"source": "bank",
 						"payment_code": "KO4HQ",
 						"section": "pix_code"
@@ -2258,6 +2264,12 @@
 				"id": "codigo_pix_JPA24",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "iago_1",
+						"section": "message",
+						"contains": "JPA24"
+					},
 					{
 						"source": "bank",
 						"payment_code": "JPA24",
@@ -2778,7 +2790,8 @@
 					{
 						"source": "messages",
 						"conversation": "arthur_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "at174"
 					}
 				]
 			}
@@ -2806,7 +2819,8 @@
 					{
 						"source": "messages",
 						"conversation": "jessica_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "FJ1752"
 					}
 				]
 			}
@@ -2834,7 +2848,8 @@
 					{
 						"source": "messages",
 						"conversation": "marcao_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "TP13"
 					}
 				]
 			}
@@ -2862,7 +2877,8 @@
 					{
 						"source": "messages",
 						"conversation": "gerente_px_investment_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "PX-14"
 					}
 				]
 			}
@@ -2890,7 +2906,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd1",
-						"section": "chat"
+						"section": "message",
+						"contains": "DZ-163"
 					}
 				]
 			}
@@ -3089,6 +3106,12 @@
 				"rule": "pix_code_format",
 				"found_at": [
 					{
+						"source": "messages",
+						"conversation": "marrcao_fd1",
+						"section": "message",
+						"contains": "CC1904"
+					},
+					{
 						"source": "bank",
 						"section": "pix_code",
 						"payment_code": "CC1904"
@@ -3122,6 +3145,12 @@
 				"id": "pix",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "gerente_px_investrnent_fd1",
+						"section": "message",
+						"contains": "XP12"
+					},
 					{
 						"source": "bank",
 						"section": "pix_code",
@@ -3196,6 +3225,12 @@
 				"id": "pix",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "jessika_fd1",
+						"section": "message",
+						"contains": "MG1620"
+					},
 					{
 						"source": "bank",
 						"section": "pix_code",
@@ -3746,7 +3781,8 @@
 					{
 						"source": "messages",
 						"conversation": "carla_gd2",
-						"section": "chat"
+						"section": "message",
+						"contains": "reembolso de funcionário"
 					}
 				]
 			}
@@ -3774,7 +3810,8 @@
 					{
 						"source": "messages",
 						"conversation": "yago_gd2",
-						"section": "chat"
+						"section": "message",
+						"contains": "serviço de fornecedor"
 					}
 				]
 			}
@@ -3802,7 +3839,8 @@
 					{
 						"source": "messages",
 						"conversation": "marcao_gd2",
-						"section": "chat"
+						"section": "message",
+						"contains": "compra de material"
 					}
 				]
 			}
@@ -3830,7 +3868,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd2",
-						"section": "chat"
+						"section": "message",
+						"contains": "evento da empresa"
 					}
 				]
 			},
@@ -3838,6 +3877,12 @@
 				"id": "codigo",
 				"rule": "pix_code_format",
 				"found_at": [
+					{
+						"source": "messages",
+						"conversation": "financeiro_gd2",
+						"section": "message",
+						"contains": "BS2561"
+					},
 					{
 						"source": "bank",
 						"payment_code": "BS2561",
@@ -4044,6 +4089,12 @@
 						"source": "bank",
 						"payment_code": "MF390",
 						"section": "reason"
+					},
+					{
+						"source": "messages",
+						"conversation": "iago_fd2",
+						"section": "message",
+						"contains": "compra de material"
 					}
 				]
 			}
@@ -4430,7 +4481,8 @@
 					{
 						"source": "messages",
 						"conversation": "carolina_gd3",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 640,00"
 					}
 				]
 			}
@@ -4458,7 +4510,8 @@
 					{
 						"source": "messages",
 						"conversation": "negativa_gd3",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 3.890,00"
 					}
 				]
 			}
@@ -4486,7 +4539,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd3",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 275,90"
 					}
 				]
 			}
@@ -4514,7 +4568,8 @@
 					{
 						"source": "messages",
 						"conversation": "rh_gd3",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 1.150,00"
 					}
 				]
 			}
@@ -4542,7 +4597,8 @@
 					{
 						"source": "messages",
 						"conversation": "ti_gd3",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 560,00"
 					}
 				]
 			},
@@ -4554,6 +4610,12 @@
 						"source": "bank",
 						"payment_code": "VA530",
 						"section": "reason"
+					},
+					{
+						"source": "messages",
+						"conversation": "ti_gd3",
+						"section": "message",
+						"contains": "Serviço de fornecedor"
 					}
 				]
 			}
@@ -4627,7 +4689,8 @@
 					{
 						"source": "messages",
 						"conversation": "rh_gd3",
-						"section": "chat"
+						"section": "message",
+						"contains": "Reembolso de funcionário"
 					}
 				]
 			}
@@ -4815,7 +4878,7 @@
 	},
 	"d3g14_rh": {
 		"type": "scam",
-		"description": "Pix sem motivo pedido pelo RH",
+		"description": "Pix sem motivo pedido pela Carolina",
 		"requires": [
 			{
 				"flag": "payment",
@@ -5422,7 +5485,8 @@
 					{
 						"source": "messages",
 						"conversation": "guilherme_gd4",
-						"section": "chat"
+						"section": "message",
+						"contains": "BS108"
 					}
 				]
 			}
@@ -5473,7 +5537,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd4",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 890,00"
 					}
 				]
 			}
@@ -5524,7 +5589,8 @@
 					{
 						"source": "messages",
 						"conversation": "rh_gd4",
-						"section": "chat"
+						"section": "message",
+						"contains": "RB41"
 					}
 				]
 			}
@@ -5552,7 +5618,8 @@
 					{
 						"source": "messages",
 						"conversation": "ti_gd4",
-						"section": "chat"
+						"section": "message",
+						"contains": "NE925"
 					}
 				]
 			}
@@ -5580,7 +5647,8 @@
 					{
 						"source": "messages",
 						"conversation": "guilherme_gd4",
-						"section": "chat"
+						"section": "message",
+						"contains": "Compra de material"
 					}
 				]
 			}
@@ -5686,6 +5754,12 @@
 						"source": "bank",
 						"payment_code": "CP640",
 						"section": "ticket_bank"
+					},
+					{
+						"source": "messages",
+						"conversation": "guilherme_gd4",
+						"section": "message",
+						"contains": "CP640"
 					}
 				]
 			}
@@ -6392,7 +6466,8 @@
 					{
 						"source": "messages",
 						"conversation": "jose_gd5",
-						"section": "chat"
+						"section": "message",
+						"contains": "Serralheria Bom Ferro"
 					}
 				]
 			}
@@ -6420,7 +6495,8 @@
 					{
 						"source": "messages",
 						"conversation": "ricardo_gd5",
-						"section": "chat"
+						"section": "message",
+						"contains": "Agência Click Norte"
 					}
 				]
 			}
@@ -6448,7 +6524,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd5",
-						"section": "chat"
+						"section": "message",
+						"contains": "TV233"
 					}
 				]
 			}
@@ -6476,7 +6553,8 @@
 					{
 						"source": "messages",
 						"conversation": "ti_gd5",
-						"section": "chat"
+						"section": "message",
+						"contains": "Rede Sul Cabos"
 					}
 				]
 			},
@@ -6488,6 +6566,12 @@
 						"source": "bank",
 						"payment_code": "RS545",
 						"section": "value"
+					},
+					{
+						"source": "messages",
+						"conversation": "ti_gd5",
+						"section": "message",
+						"contains": "R$ 288,00"
 					}
 				]
 			}
@@ -6515,7 +6599,8 @@
 					{
 						"source": "messages",
 						"conversation": "rh_gd5",
-						"section": "chat"
+						"section": "message",
+						"contains": "Jessica Prado"
 					}
 				]
 			}
@@ -6653,6 +6738,12 @@
 						"source": "bank",
 						"payment_code": "PL571",
 						"section": "recipient"
+					},
+					{
+						"source": "messages",
+						"conversation": "ricardo_gd5",
+						"section": "message",
+						"contains": "PL571"
 					}
 				]
 			}
@@ -6693,6 +6784,12 @@
 						"source": "bank",
 						"payment_code": "DA460",
 						"section": "recipient"
+					},
+					{
+						"source": "messages",
+						"conversation": "financeiro_gd5",
+						"section": "message",
+						"contains": "Cartório Central"
 					}
 				]
 			}
@@ -6858,6 +6955,12 @@
 						"source": "bank",
 						"payment_code": "CH529",
 						"section": "recipient"
+					},
+					{
+						"source": "messages",
+						"conversation": "joseh_fd5",
+						"section": "message",
+						"contains": "Chaveiro Central"
 					}
 				]
 			}
@@ -6892,6 +6995,12 @@
 						"source": "bank",
 						"payment_code": "HS577",
 						"section": "ticket_bank"
+					},
+					{
+						"source": "messages",
+						"conversation": "ricarudo_fd5",
+						"section": "message",
+						"contains": "HS577"
 					}
 				]
 			}
@@ -7362,7 +7471,8 @@
 					{
 						"source": "messages",
 						"conversation": "gilmar_gd6",
-						"section": "chat"
+						"section": "message",
+						"contains": "IN201"
 					}
 				]
 			}
@@ -7390,7 +7500,8 @@
 					{
 						"source": "messages",
 						"conversation": "gilmar_gd6",
-						"section": "chat"
+						"section": "message",
+						"contains": "Solda Forte"
 					}
 				]
 			}
@@ -7418,7 +7529,8 @@
 					{
 						"source": "messages",
 						"conversation": "mariana_gd6",
-						"section": "chat"
+						"section": "message",
+						"contains": "ML638"
 					}
 				]
 			}
@@ -7446,7 +7558,8 @@
 					{
 						"source": "messages",
 						"conversation": "marta_gd6",
-						"section": "chat"
+						"section": "message",
+						"contains": "R$ 320,00"
 					}
 				]
 			}
@@ -7474,7 +7587,8 @@
 					{
 						"source": "messages",
 						"conversation": "financeiro_gd6",
-						"section": "chat"
+						"section": "message",
+						"contains": "Compra de material"
 					}
 				]
 			}
@@ -7502,7 +7616,8 @@
 					{
 						"source": "messages",
 						"conversation": "ti_gd6",
-						"section": "chat"
+						"section": "message",
+						"contains": "JF203"
 					}
 				]
 			},
@@ -7514,6 +7629,12 @@
 						"source": "bank",
 						"payment_code": "JF203",
 						"section": "recipient"
+					},
+					{
+						"source": "messages",
+						"conversation": "ti_gd6",
+						"section": "message",
+						"contains": "Escudo Digital"
 					}
 				]
 			}
@@ -7611,6 +7732,12 @@
 						"source": "bank",
 						"payment_code": "GL642",
 						"section": "recipient"
+					},
+					{
+						"source": "messages",
+						"conversation": "gilmar_gd6",
+						"section": "message",
+						"contains": "GL642"
 					}
 				]
 			}
@@ -7651,6 +7778,12 @@
 						"source": "bank",
 						"payment_code": "FS205",
 						"section": "ticket_bank"
+					},
+					{
+						"source": "messages",
+						"conversation": "marta_gd6",
+						"section": "message",
+						"contains": "FS205"
 					}
 				]
 			}
@@ -7825,6 +7958,12 @@
 						"source": "bank",
 						"payment_code": "WC207",
 						"section": "recipient"
+					},
+					{
+						"source": "messages",
+						"conversation": "mariana_gd6",
+						"section": "message",
+						"contains": "Expresso Lima"
 					}
 				]
 			}

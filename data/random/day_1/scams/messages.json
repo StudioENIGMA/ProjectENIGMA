@@ -55,16 +55,6 @@
 		"required_app": "Bank"
 	},
 	{
-		"conversation_id": "arthur_2",
-		"branch": "scam0_arthur2",
-		"required_app": "Bank"
-	},
-	{
-		"conversation_id": "arthur_3",
-		"branch": "scam0_arthur3",
-		"required_app": "Bank"
-	},
-	{
 		"conversation_id": "distribuidora_aurora_1",
 		"branch": "scam0_aurora1",
 		"required_app": "Bank"

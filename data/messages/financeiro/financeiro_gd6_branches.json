@@ -1,11 +1,11 @@
 {
 	"conversation_id": "financeiro_gd6",
-	"contact_name": "Financeiro",
+	"contact_name": "Mariana",
 	"branches": {
 		"d6g05_financeiro": [
 			{
 				"id": "d6g05_financeiro_0",
-				"text": "Boa tarde! Simone aqui, do Financeiro."
+				"text": "Boa tarde! Mariana aqui, do Comercial."
 			},
 			{
 				"id": "d6g05_financeiro_1",
@@ -33,7 +33,7 @@
 		"d6g13_financeiro": [
 			{
 				"id": "d6g13_financeiro_0",
-				"text": "Bom dia. É a Simone, do Financeiro."
+				"text": "Bom dia. É a Mariana, do Comercial."
 			},
 			{
 				"id": "d6g13_financeiro_1",
@@ -73,7 +73,7 @@
 					},
 					{
 						"id": "d6g13_financeiro_3_1",
-						"player_text": "Prazo de quê, Simone?",
+						"player_text": "Prazo de quê, Mariana?",
 						"npc_reply": {
 							"goto_branch": "d6g13_financeiro_prazo",
 							"delay_ticks": 3

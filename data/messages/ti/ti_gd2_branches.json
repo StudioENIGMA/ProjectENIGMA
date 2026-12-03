@@ -1,6 +1,6 @@
 {
 	"conversation_id": "ti_gd2",
-	"contact_name": "TI",
+	"contact_name": "Carla",
 	"branches": {
 		"d2g06_ti": [
 			{
@@ -13,7 +13,7 @@
 				"choices": [
 					{
 						"id": "d2g06_ti_2_0",
-						"player_text": "Furadeira no TI? Pra quê, Lorenz?",
+						"player_text": "Furadeira no Financeiro? Pra quê, Carla?",
 						"npc_reply": {
 							"goto_branch": "d2g06_ti_fim",
 							"delay_ticks": 3
@@ -38,7 +38,7 @@
 			},
 			{
 				"id": "d2g06_ti_3",
-				"text": "relaxa estagio, coisa de ti"
+				"text": "relaxa estagio, coisa do financeiro"
 			},
 			{
 				"id": "d2g06_ti_end",

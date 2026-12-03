@@ -1,6 +1,6 @@
 {
 	"conversation_id": "rh_gd4",
-	"contact_name": "RH",
+	"contact_name": "Marcia",
 	"branches": {
 		"d4g05_rh": [
 			{
@@ -77,7 +77,7 @@
 					},
 					{
 						"id": "d4g08_rh_3_1",
-						"player_text": "Anotado, Helena",
+						"player_text": "Anotado, Marcia",
 						"npc_reply": {
 							"goto_branch": "d4g08_rh_fim",
 							"delay_ticks": 3
@@ -125,7 +125,7 @@
 				"choices": [
 					{
 						"id": "d4g08_rh_7_0",
-						"player_text": "Tá bom, Helena",
+						"player_text": "Tá bom, Marcia",
 						"npc_reply": {
 							"goto_branch": "d4g08_rh_fim",
 							"delay_ticks": 3

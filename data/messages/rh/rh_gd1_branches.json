@@ -1,11 +1,11 @@
 {
 	"conversation_id": "rh_gd1",
-	"contact_name": "RH",
+	"contact_name": "Jessica",
 	"branches": {
 		"d1g06_rh": [
 			{
 				"id": "d1g06_rh_0",
-				"text": "Oi! É a Helena (^ _ ^)"
+				"text": "Oi! É a Jessica (^ _ ^)"
 			},
 			{
 				"id": "d1g06_rh_1",
@@ -81,7 +81,7 @@
 					},
 					{
 						"id": "d1g06_rh_7_1",
-						"player_text": "Tá bom, Helena",
+						"player_text": "Tá bom, Jessica",
 						"npc_reply": {
 							"goto_branch": "d1g06_rh_fim",
 							"delay_ticks": 3
